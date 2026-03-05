@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="mb-8 mt-4 fade-up">
+    <h1 class="text-2xl font-bold text-white mb-1">Definir Metas</h1>
+    <p class="text-slate-400 text-sm">Ajuste seu teto de gastos mensal.</p>
+</header>
+
+<form action="/metas" method="POST" class="space-y-4 pb-24 fade-up delay-1">
+    {% for cat in categorias %}
+    <div class="glass rounded-2xl p-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4 flex-1">
+            <div class="w-12 h-12 rounded-xl bg-[#0f172a]/50 flex items-center justify-center text-2xl border border-white/5 shadow-inner">
+                {{ cat.icone }}
+            </div>
+            <span class="text-white font-medium text-sm">{{ cat.nome }}</span>
+        </div>
+
+        <div class="relative w-32">
+            <span class="absolute left-3 top-2.5 text-slate-500 text-xs font-bold">R$</span>
+            <input type="number" 
+                   name="limite_{{ cat.id }}" 
+                   value="{{ cat.limite }}" 
+                   step="10" 
+                   class="input-tech w-full rounded-xl pl-8 pr-3 py-2 text-right font-bold text-sm">
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="fixed bottom-24 left-0 w-full px-4 z-40 pointer-events-none">
+        <div class="max-w-lg mx-auto pointer-events-auto">
+            <button type="submit" class="btn-neon w-full text-white font-bold rounded-xl py-4 shadow-2xl uppercase tracking-wider text-sm">
+                Salvar Metas
+            </button>
+        </div>
+    </div>
+</form>
+{% endblock %}

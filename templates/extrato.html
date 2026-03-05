@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="mb-6 mt-4 fade-up">
+    <h1 class="text-2xl font-bold text-white mb-1">Extrato</h1>
+    <p class="text-slate-400 text-sm">Histórico de movimentações.</p>
+</header>
+
+<div class="glass rounded-full p-1 mb-8 flex items-center justify-between fade-up delay-1">
+    <a href="/extrato?mes={{ mes.ant_mes }}&ano={{ mes.ant_ano }}" class="w-10 h-10 flex items-center justify-center rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+    </a>
+    
+    <div class="text-center">
+        <span class="block text-white font-bold capitalize text-sm">{{ mes.nome }}</span>
+        <span class="block text-[10px] text-slate-500 tracking-widest font-bold">{{ mes.ano }}</span>
+    </div>
+
+    <a href="/extrato?mes={{ mes.prox_mes }}&ano={{ mes.prox_ano }}" class="w-10 h-10 flex items-center justify-center rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+    </a>
+</div>
+
+<div class="space-y-3 pb-24 fade-up delay-2">
+    {% for t in transacoes %}
+    <div class="glass rounded-xl p-4 flex items-center justify-between group relative overflow-hidden transition-transform active:scale-95">
+        
+        <a href="/deletar/{{ t.id }}" 
+           class="absolute right-0 top-0 h-full w-14 bg-rose-500/10 text-rose-500 flex items-center justify-center translate-x-full group-hover:translate-x-0 transition-transform duration-200 border-l border-white/5 backdrop-blur-sm z-10"
+           onclick="return confirm('Tem certeza que deseja apagar?')">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+        </a>
+
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl bg-[#0b1020] flex items-center justify-center text-lg border border-white/5 text-slate-300 shadow-inner">
+                {{ t.categoria.icone }}
+            </div>
+            
+            <div>
+                <p class="text-slate-200 font-medium text-sm">{{ t.descricao }}</p>
+                <div class="flex items-center gap-2">
+                    <span class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">{{ t.data.strftime('%d') }} {{ mes.nome[:3] }}</span>
+                    <span class="text-[10px] text-slate-600">•</span>
+                    <span class="text-[10px] text-slate-500 truncate max-w-[100px]">{{ t.categoria.nome }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="pr-2 transition-all group-hover:pr-10"> <p class="font-bold text-sm tracking-wide {{ 'text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.3)]' if t.tipo == 'entrada' else 'text-rose-400 drop-shadow-[0_0_8px_rgba(251,113,133,0.3)]' }}">
+                {{ '+' if t.tipo == 'entrada' else '-' }} {{ "%.2f"|format(t.valor) }}
+            </p>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-16 text-slate-600 border border-dashed border-white/5 rounded-2xl">
+        <div class="text-4xl mb-2 opacity-30">🍃</div>
+        <p class="text-sm font-medium">Nenhuma movimentação</p>
+        <p class="text-xs">Neste mês está tudo calmo.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

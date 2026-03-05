@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luca Finance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { brand: { 500: '#6366f1', 600: '#4f46e5' } } } } }
+    </script>
+</head>
+<body class="flex flex-col items-center pt-6 pb-40 min-h-screen bg-[#020617] text-slate-200 antialiased selection:bg-brand-500 selection:text-white">
+    
+    <div class="w-full max-w-lg px-4 fade-up">
+        {% if current_user.is_authenticated %}
+        <div class="flex justify-between items-center mb-8 pt-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-600 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-[0_0_15px_rgba(99,102,241,0.3)] border border-white/10">
+                    {{ current_user.nome[0] }}
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400 font-medium">Bem-vindo,</p>
+                    <p class="text-sm font-bold text-white tracking-wide">{{ current_user.nome }}</p>
+                </div>
+            </div>
+            <a href="/logout" class="glass px-4 py-1.5 rounded-full text-xs font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all">
+                Sair
+            </a>
+        </div>
+        {% endif %}
+        
+        {% block content %}{% endblock %}
+    </div>
+
+    {% if current_user.is_authenticated %}
+    <nav class="nav-glass fixed bottom-0 left-0 w-full pb-safe z-50">
+        <div class="max-w-lg mx-auto flex justify-around items-center h-20 px-4 relative">
+            <a href="/" class="group flex flex-col items-center gap-1 p-2 transition-all">
+                <div class="{{ 'text-brand-500 drop-shadow-[0_0_8px_rgba(99,102,241,0.6)]' if request.path == '/' else 'text-slate-500 group-hover:text-slate-300' }}">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+                </div>
+                <span class="text-[10px] font-medium {{ 'text-brand-500' if request.path == '/' else 'text-slate-500' }}">Início</span>
+            </a>
+
+            <a href="/extrato" class="group flex flex-col items-center gap-1 p-2 transition-all">
+                <div class="{{ 'text-brand-500 drop-shadow-[0_0_8px_rgba(99,102,241,0.6)]' if 'extrato' in request.path else 'text-slate-500 group-hover:text-slate-300' }}">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                </div>
+                <span class="text-[10px] font-medium {{ 'text-brand-500' if 'extrato' in request.path else 'text-slate-500' }}">Extrato</span>
+            </a>
+
+            <div class="relative -top-6">
+                <a href="/adicionar" class="flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-brand-600 to-purple-600 text-white shadow-[0_0_20px_rgba(99,102,241,0.5)] border-4 border-[#020617] hover:scale-110 transition-transform duration-300">
+                    <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                </a>
+            </div>
+
+            <a href="/cofrinhos" class="group flex flex-col items-center gap-1 p-2 transition-all">
+                <div class="{{ 'text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.6)]' if 'cofrinhos' in request.path else 'text-slate-500 group-hover:text-slate-300' }}">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                </div>
+                <span class="text-[10px] font-medium {{ 'text-emerald-400' if 'cofrinhos' in request.path else 'text-slate-500' }}">Metas</span>
+            </a>
+
+            <a href="/metas" class="group flex flex-col items-center gap-1 p-2 transition-all">
+                <div class="{{ 'text-rose-400 drop-shadow-[0_0_8px_rgba(251,113,133,0.6)]' if 'metas' in request.path else 'text-slate-500 group-hover:text-slate-300' }}">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                </div>
+                <span class="text-[10px] font-medium {{ 'text-rose-400' if 'metas' in request.path else 'text-slate-500' }}">Ajustes</span>
+            </a>
+        </div>
+    </nav>
+    {% endif %}
+</body>
+</html>

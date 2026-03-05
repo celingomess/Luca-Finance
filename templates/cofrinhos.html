@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="mb-6 mt-4 fade-up">
+    <h1 class="text-2xl font-bold text-white mb-2">Meus Cofrinhos</h1>
+    <p class="text-slate-400 text-sm">Objetivos de longo prazo.</p>
+</header>
+
+<details class="group mb-8 fade-up delay-1">
+    <summary class="list-none cursor-pointer w-full bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-xl px-4 py-3 flex justify-center items-center gap-2 transition-all shadow-lg shadow-brand-500/20 active:scale-95">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+        Criar Novo Objetivo
+    </summary>
+    
+    <div class="glass rounded-xl p-4 mt-4 shadow-xl fade-in">
+        <form action="/cofrinhos" method="POST" class="space-y-4">
+            <div>
+                <label class="text-xs text-slate-500 uppercase font-bold">Nome do Objetivo</label>
+                <input type="text" name="nome" placeholder="Ex: Viagem Chile" class="input-tech w-full rounded-lg px-3 py-2 mt-1" required>
+            </div>
+            <div>
+                <label class="text-xs text-slate-500 uppercase font-bold">Valor da Meta</label>
+                <div class="relative mt-1">
+                    <span class="absolute left-3 top-2 text-slate-400">R$</span>
+                    <input type="number" step="0.01" name="meta" placeholder="5000.00" class="input-tech w-full rounded-lg pl-10 pr-3 py-2" required>
+                </div>
+            </div>
+            <button type="submit" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-medium rounded-lg py-2 transition-colors border border-white/5">Salvar</button>
+        </form>
+    </div>
+</details>
+
+<div class="space-y-4 pb-20 fade-up delay-2">
+    {% for c in cofrinhos %}
+    <div class="glass rounded-2xl p-5 shadow-lg relative overflow-hidden">
+        <div class="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-emerald-500 to-teal-500"></div>
+
+        <div class="flex justify-between items-start mb-4">
+            <div class="flex items-center gap-3">
+                <div class="text-3xl filter drop-shadow-md">{{ c.icone }}</div>
+                <div>
+                    <h3 class="font-bold text-white text-lg">{{ c.nome }}</h3>
+                    <p class="text-xs text-slate-400">Meta: R$ {{ "%.0f"|format(c.meta) }}</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <p class="text-emerald-400 font-bold text-xl drop-shadow-[0_0_5px_rgba(52,211,153,0.5)]">R$ {{ "%.0f"|format(c.saldo) }}</p>
+                <p class="text-[10px] text-slate-500 uppercase font-bold">{{ "%.0f"|format(c.progresso) }}% Concluído</p>
+            </div>
+        </div>
+
+        <div class="w-full bg-slate-700/30 rounded-full h-2 mb-4 overflow-hidden">
+            <div class="h-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-1000 shadow-[0_0_10px_#10b981]" style="width: {{ c.progresso }}%"></div>
+        </div>
+
+        <form action="/cofrinhos/depositar/{{ c.id }}" method="POST" class="flex gap-2">
+            <input type="number" step="0.01" name="valor_deposito" placeholder="R$ Valor" class="input-tech w-full rounded-lg px-3 py-2 text-sm" required>
+            <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-lg shadow-emerald-900/20">
+                Guardar
+            </button>
+        </form>
+    </div>
+    {% else %}
+    <div class="text-center py-12 text-slate-500 border border-dashed border-slate-800 rounded-xl">
+        <p>Nenhum objetivo criado.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

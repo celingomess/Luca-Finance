@@ -1,0 +1,114 @@
+/* --- LUCA FINANCE: FINAL PREMIUM THEME --- */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-deep: #020617;
+    --glass-bg: rgba(10, 15, 30, 0.75); /* Fundo escuro e sóbrio */
+    
+    /* BORDA: Quase invisível (5%) para elegância */
+    --glass-border: rgba(255, 255, 255, 0.05);
+    
+    /* LUZ: Apenas a borda de cima recebe um brilho leve (10%) */
+    --glass-highlight: rgba(255, 255, 255, 0.1);
+    
+    --primary: #6366f1;
+}
+
+body {
+    background-color: var(--bg-deep);
+    /* Fundo Otimizado (Leve) */
+    background: radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 40%), 
+                radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.08) 0%, transparent 40%),
+                var(--bg-deep);
+    background-attachment: fixed;
+    font-family: 'Inter', sans-serif;
+    color: #f8fafc;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- CARTÕES DE VIDRO (PREMIUM) --- */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    /* Borda base muito sutil */
+    border: 1px solid var(--glass-border);
+    /* Luz vindo de cima */
+    border-top: 1px solid var(--glass-highlight);
+    
+    box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.glass:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* --- INPUTS MODERNOS (Correção de Cor + Sem Borda Branca) --- */
+.input-tech {
+    background-color: rgba(15, 20, 35, 0.6) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-top: 1px solid var(--glass-highlight) !important;
+    color: #e2e8f0 !important;
+    transition: all 0.2s ease;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Correção para o Autofill do Chrome não ficar branco/azul */
+.input-tech:-webkit-autofill,
+.input-tech:-webkit-autofill:hover, 
+.input-tech:-webkit-autofill:focus {
+    -webkit-text-fill-color: #e2e8f0;
+    -webkit-box-shadow: 0 0 0px 1000px #0b1020 inset;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.input-tech:focus {
+    background-color: rgba(20, 25, 45, 0.9) !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 1px var(--primary) !important; /* Glow fino */
+    outline: none;
+}
+
+/* --- REMOVER SETINHAS DE NÚMERO (SPIN BUTTONS) --- */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* --- BOTÃO NEON --- */
+.btn-neon {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    border: none;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    transition: transform 0.2s;
+}
+.btn-neon:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.5);
+}
+
+/* --- NAVBAR --- */
+.nav-glass {
+    background: rgba(2, 6, 23, 0.95); /* Quase sólida para leitura */
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--glass-border);
+}
+
+/* --- ANIMAÇÕES --- */
+.fade-up { opacity: 0; transform: translateY(20px); animation: fadeUpAnim 0.6s ease-out forwards; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+@keyframes fadeUpAnim { to { opacity: 1; transform: translateY(0); } }
+
+::-webkit-scrollbar { width: 0px; }
